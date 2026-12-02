@@ -1,47 +1,37 @@
-# Lab 1A Boilerplate: File Structuring | Design Pattern
+# Malaca Connect
 
-Starter code for Laboratory Activity 1A. Copy these files into your
-Flutter project (folder `surname_mobprog`), replacing `surname` with
-your own surname.
+Laboratory Activity 2A - List Widgets
 
-## Files
+## Discussion
 
-- `pubspec.yaml` - project name, flutter_screenutil 5.9.3, provider 6.1.5.
-- `lib/main.dart` - app entry: ScreenUtilInit (360x690), MaterialApp,
-  routes `/home` and `/newsfeed`.
-- `lib/constants.dart` - colors used in many places (Facebook blue).
-- `lib/screens/home_screen.dart` - "facebook" app bar, bottom navigation
-  (Home, Notifications).
-- `lib/screens/newsfeed_screen.dart` - the list of two posts, and the
-  `Post` model.
-- `lib/widgets/custom_text.dart` - reusable text widget (DRY).
-- `lib/widgets/newsfeed_card.dart` - one post card: avatar, name, date,
-  post text, optional image, like/comment/share, "Write a comment...".
+`ListView.builder` displays the newsfeed efficiently by creating post cards as
+they are needed while scrolling. The Notifications screen uses
+`ListView.separated` to show a scrollable list with dividers between rows.
+Keeping each post and notification's data separate from its reusable widget
+makes the screens easier to update. The Like button updates its post using
+`setState`.
 
-## Your TODOs
+## Implemented features
 
-1. In `pubspec.yaml`, replace `surname` with your own surname.
-2. In `newsfeed_screen.dart`, Post 1 is YOUR post: replace 'Your Name'
-   with your own name and write your own post text. Post 2 is by a
-   CLASSMATE you pick: replace "Classmate's Name" with their name.
-3. An image file named `post_image.png` is already in `assets/images/`
-   (a placeholder). Replace it with your own image, or change the
-   `imageAsset` path to your own image. If the file is missing, the card
-   shows a grey placeholder instead of crashing.
-   Fonts are optional: the font lines in `pubspec.yaml` are commented out.
-   Add your font files to `assets/fonts/` and uncomment them to use them.
-4. Do the three enhancements (image widget, avatar, widget-based
-   like/comment buttons). Each one is marked with a TODO in the code.
+- Ten newsfeed posts with individual authors, dates, text, likes, and optional
+  images.
+- Twenty scrollable notifications using the current newsfeed names and posts.
+- A dynamic app-bar title and Home, Notifications, Friends, and Profile tabs.
+- Malaca Connect branding and a custom teal color palette.
 
-## Run it
+Friends and Profile currently display placeholder content.
 
-```
+## Run the app
+
+From the project root:
+
+```sh
 flutter pub get
 flutter run
 ```
 
-## Submit
+Run the widget tests with:
 
-Follow the Requirements for Submission in the activity file: the
-discussion answer in README.md, screenshots before and after the
-enhancement, and the link to your GitHub project repository.
+```sh
+flutter test
+```

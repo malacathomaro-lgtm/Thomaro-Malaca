@@ -51,14 +51,19 @@ class NewsFeedCard extends StatelessWidget {
                   backgroundImage: AssetImage(profileAsset),
                 ),
                 SizedBox(width: 10.w),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CustomText(text: authorName, fontWeight: FontWeight.bold),
-                    CustomText(text: date, fontSize: 13, color: AppColors.grey),
-                  ],
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CustomText(text: authorName, fontWeight: FontWeight.bold),
+                      CustomText(
+                        text: date,
+                        fontSize: 13,
+                        color: AppColors.grey,
+                      ),
+                    ],
+                  ),
                 ),
-                const Spacer(),
                 const Icon(Icons.more_horiz, color: AppColors.grey),
               ],
             ),
@@ -99,16 +104,21 @@ class NewsFeedCard extends StatelessWidget {
               children: [
                 const Icon(
                   Icons.thumb_up,
-                  color: AppColors.facebookBlue,
+                  color: AppColors.brandPrimary,
                   size: 18,
                 ),
                 SizedBox(width: 4.w),
                 CustomText(text: '$likes'),
                 const Spacer(),
-                const CustomText(
-                  text: '42 Comments   5 Shares',
-                  fontSize: 13,
-                  color: AppColors.grey,
+                Flexible(
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: const CustomText(
+                      text: '42 Comments   5 Shares',
+                      fontSize: 13,
+                      color: AppColors.grey,
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -120,20 +130,26 @@ class NewsFeedCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                _ActionButton(
-                  icon: Icons.thumb_up_outlined,
-                  label: 'Like',
-                  onTap: onLike,
+                Expanded(
+                  child: _ActionButton(
+                    icon: Icons.thumb_up_outlined,
+                    label: 'Like',
+                    onTap: onLike,
+                  ),
                 ),
-                _ActionButton(
-                  icon: Icons.comment_outlined,
-                  label: 'Comment',
-                  onTap: () {},
+                Expanded(
+                  child: _ActionButton(
+                    icon: Icons.comment_outlined,
+                    label: 'Comment',
+                    onTap: () {},
+                  ),
                 ),
-                _ActionButton(
-                  icon: Icons.share_outlined,
-                  label: 'Share',
-                  onTap: () {},
+                Expanded(
+                  child: _ActionButton(
+                    icon: Icons.share_outlined,
+                    label: 'Share',
+                    onTap: () {},
+                  ),
                 ),
               ],
             ),
@@ -173,12 +189,15 @@ class _ActionButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      child: Row(
-        children: [
-          Icon(icon, color: AppColors.grey, size: 20),
-          SizedBox(width: 6.w),
-          CustomText(text: label, color: AppColors.grey),
-        ],
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Row(
+          children: [
+            Icon(icon, color: AppColors.grey, size: 20),
+            SizedBox(width: 6.w),
+            CustomText(text: label, color: AppColors.grey),
+          ],
+        ),
       ),
     );
   }
