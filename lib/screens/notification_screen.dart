@@ -2,10 +2,22 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../constants.dart';
-import '../widgets/notification.dart' as notif;
+import '../widgets/custom_info.dart';
 
 class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key});
+
+  static const Map<String, String> _profileImages = {
+    'Arjay Postor': 'assets/images/postordp.png.png',
+    'Kristan Rivera': 'assets/images/tandp.png.png',
+    'Lance Quinones': 'assets/images/kerwin.png',
+    'Ricci Valdez': 'assets/images/kerwin.png',
+    'Franz Sandoval': 'assets/images/franzdp.png.png',
+    'John Wayne Laxa': 'assets/images/jawdp.png.png',
+    'Jeremie Austria': 'assets/images/mie.png.png',
+    'Sayl Gaufo': 'assets/images/sayl.png',
+    'Thomaro Jhay Malaca': 'assets/images/dp.png',
+  };
 
   static const List<_NotificationDetails> _notifications = [
     _NotificationDetails(
@@ -113,16 +125,17 @@ class NotificationScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: AppColors.white,
+      color: AppColors.surface,
       width: ScreenUtil().screenWidth,
       child: ListView.separated(
         itemCount: _notifications.length,
         itemBuilder: (context, index) {
           final notification = _notifications[index];
-          return notif.Notification(
+          return CustomInfo(
             name: notification.name,
             post: notification.post,
             description: notification.description,
+            imageSource: _profileImages[notification.name],
           );
         },
         separatorBuilder: (context, index) =>

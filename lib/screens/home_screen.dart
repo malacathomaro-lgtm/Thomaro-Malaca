@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'newsfeed_screen.dart';
 import 'notification_screen.dart';
+import 'profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -25,7 +26,7 @@ class _HomeScreenState extends State<HomeScreen> {
     NewsFeedScreen(),
     NotificationScreen(),
     Center(child: Text('Find and connect with friends')),
-    Center(child: Text('Your profile')),
+    ProfileScreen(),
   ];
 
   void _onItemTapped(int index) {
@@ -61,6 +62,8 @@ class _HomeScreenState extends State<HomeScreen> {
         ],
         currentIndex: _selectedIndex,
         selectedItemColor: AppColors.brandPrimary,
+        unselectedItemColor: AppColors.grey,
+        backgroundColor: AppColors.surface,
         onTap: _onItemTapped,
       ),
     );

@@ -9,15 +9,15 @@ import 'custom_text.dart';
 // Enhancement 2: the avatar uses a profile image.
 // Enhancement 3: the like and comment buttons are widgets.
 
-class NewsFeedCard extends StatelessWidget {
-  const NewsFeedCard({
+class PostCard extends StatelessWidget {
+  const PostCard({
     super.key,
     required this.authorName,
     required this.date,
     required this.text,
     required this.likes,
-    this.profileAsset = 'assets/images/dp.png',
-    this.imageAsset,
+    this.profileImage = 'assets/images/dp.png',
+    this.postImage,
     required this.onLike,
   });
 
@@ -25,15 +25,15 @@ class NewsFeedCard extends StatelessWidget {
   final String date;
   final String text;
   final int likes;
-  final String profileAsset;
-  final String? imageAsset;
+  final String profileImage;
+  final String? postImage;
   final VoidCallback onLike;
 
   @override
   Widget build(BuildContext context) {
     return Card(
       margin: EdgeInsets.symmetric(vertical: 8.h, horizontal: 8.w),
-      color: AppColors.white,
+      color: AppColors.surface,
       child: Padding(
         padding: EdgeInsets.all(12.w),
         child: Column(
@@ -42,13 +42,23 @@ class NewsFeedCard extends StatelessWidget {
             // Avatar, name, and date.
             Row(
               children: [
-                // TODO (Enhancement 2): Use or change the avatar for the
-                // user profile image. Replace the icon below with a
-                // CircleAvatar using an AssetImage or NetworkImage.
-                CircleAvatar(
-                  radius: 20.r,
-                  backgroundColor: AppColors.lightGrey,
-                  backgroundImage: AssetImage(profileAsset),
+                ClipOval(
+                  child: SizedBox(
+                    width: 40.r,
+                    height: 40.r,
+                    child: _imageFromSource(
+                      profileImage,
+                      fit: BoxFit.cover,
+                      fallback: ColoredBox(
+                        color: AppColors.lightGrey,
+                        child: Icon(
+                          Icons.person,
+                          color: AppColors.brandPrimary,
+                          size: 24.r,
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
                 SizedBox(width: 10.w),
                 Expanded(
@@ -72,30 +82,17 @@ class NewsFeedCard extends StatelessWidget {
             CustomText(text: text),
             SizedBox(height: 10.h),
             // Post image, shown only when the post has one.
-            // TODO (Enhancement 1): Use a widget for the area of images.
-            // The Image widget shows the image only when imageAsset
-            // is not null. See: Image class, widgets library, Dart API.
-            // If the image file is missing, a grey placeholder shows.
-            if (imageAsset != null)
+            if (postImage != null && postImage!.trim().isNotEmpty)
               ClipRRect(
                 borderRadius: BorderRadius.circular(8.r),
-                child: Image.asset(
-                  imageAsset!,
+                child: SizedBox(
                   width: double.infinity,
                   height: 200.h,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Container(
-                      width: double.infinity,
-                      height: 200.h,
-                      color: AppColors.lightGrey,
-                      alignment: Alignment.center,
-                      child: const CustomText(
-                        text: 'Post image',
-                        color: AppColors.grey,
-                      ),
-                    );
-                  },
+                  child: _imageFromSource(
+                    postImage,
+                    fit: BoxFit.cover,
+                    fallback: _imageFallback(),
+                  ),
                 ),
               ),
             SizedBox(height: 10.h),
@@ -171,6 +168,38 @@ class NewsFeedCard extends StatelessWidget {
       ),
     );
   }
+}
+
+Widget _imageFromSource(
+  String? source, {
+  required BoxFit fit,
+  required Widget fallback,
+}) {
+  final imageSource = source?.trim() ?? '';
+  if (imageSource.isEmpty) return fallback;
+
+  final isNetworkImage =
+      imageSource.startsWith('http://') || imageSource.startsWith('https://');
+
+  Widget errorBuilder(
+    BuildContext context,
+    Object error,
+    StackTrace? stackTrace,
+  ) {
+    return fallback;
+  }
+
+  return isNetworkImage
+      ? Image.network(imageSource, fit: fit, errorBuilder: errorBuilder)
+      : Image.asset(imageSource, fit: fit, errorBuilder: errorBuilder);
+}
+
+Widget _imageFallback() {
+  return Container(
+    color: AppColors.lightGrey,
+    alignment: Alignment.center,
+    child: const CustomText(text: 'Image unavailable', color: AppColors.grey),
+  );
 }
 
 // A small like, comment, or share button.

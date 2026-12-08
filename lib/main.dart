@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'constants.dart';
 import 'screens/home_screen.dart';
 import 'screens/newsfeed_screen.dart';
+import 'screens/profile_screen.dart';
 
 // App entry.
 // TODO: In pubspec.yaml, replace 'surname' with your own surname
@@ -27,17 +28,31 @@ class MyApp extends StatelessWidget {
           scrollBehavior: const _CleanScrollBehavior(),
           title: 'Malaca Connect',
           theme: ThemeData(
+            brightness: Brightness.dark,
+            colorScheme: ColorScheme.fromSeed(
+              seedColor: AppColors.brandPrimary,
+              brightness: Brightness.dark,
+              surface: AppColors.surface,
+            ),
             primaryColor: AppColors.brandPrimary,
             scaffoldBackgroundColor: AppColors.background,
             appBarTheme: const AppBarTheme(
-              backgroundColor: AppColors.white,
+              backgroundColor: AppColors.surface,
+              foregroundColor: AppColors.textPrimary,
               elevation: 1,
+            ),
+            dividerColor: AppColors.lightGrey,
+            bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+              backgroundColor: AppColors.surface,
+              selectedItemColor: AppColors.brandPrimary,
+              unselectedItemColor: AppColors.grey,
             ),
           ),
           initialRoute: '/home',
           routes: {
             '/home': (context) => const HomeScreen(),
             '/newsfeed': (context) => const NewsFeedScreen(),
+            '/profile': (context) => const ProfileScreen(),
           },
         );
       },

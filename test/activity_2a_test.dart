@@ -43,4 +43,31 @@ void main() {
 
     expect(find.text('Thomaro shared a new post.'), findsOneWidget);
   });
+
+  testWidgets('profile tab opens and shows its content tabs', (tester) async {
+    tester.view.physicalSize = const Size(360, 690);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const MyApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Profile'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Thomaro Jhay Malaca'), findsWidgets);
+    expect(find.text('1,248'), findsOneWidget);
+    expect(find.text('Posts'), findsOneWidget);
+    expect(find.text('About'), findsOneWidget);
+    expect(find.text('Photos'), findsOneWidget);
+
+    await tester.tap(find.text('About'));
+    await tester.pumpAndSettle();
+    expect(find.text('About me'), findsOneWidget);
+
+    await tester.tap(find.text('Photos'));
+    await tester.pumpAndSettle();
+    expect(find.byType(GridView), findsOneWidget);
+  });
 }
